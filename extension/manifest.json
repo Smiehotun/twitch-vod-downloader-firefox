@@ -1,0 +1,86 @@
+{
+  "manifest_version": 2,
+  "name": "Twitch VOD Downloader",
+  "version": "1.0",
+  "description": "Firefox port of Twitch VOD Downloader with local downloads, enhanced hidden VOD recovery, and UI fixes.",
+  "icons": {
+    "16": "16.png",
+    "48": "48.png",
+    "128": "128.png"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "fragmentObject.js",
+        "hls.js",
+        "colorPalette.js",
+        "icons.js",
+        "utilities.js",
+        "streamInfo.js",
+        "css.js",
+        "uiSettings.js",
+        "domUtils.js",
+        "progressBar.js",
+        "videoFunctions.js",
+        "domBuilder.js",
+        "loading.js",
+        "ogChat.js",
+        "customVideoControls.js",
+        "largeDownload.js",
+        "ui.js"
+      ],
+      "matches": [
+        "https://www.twitch.tv/*",
+        "https://kick.com/*",
+        "https://www.kick.com/*",
+        "https://www.voddownloader.com/*",
+        "https://voddownloader.com/*"
+      ]
+    }
+  ],
+  "permissions": [
+    "identity",
+    "storage",
+    "webRequest",
+    "webRequestBlocking",
+    "https://streamrecorder.io/*",
+    "https://gql.twitch.tv/*",
+    "https://*.ttvnw.net/*",
+    "https://*.cloudfront.net/*",
+    "https://vod-secure.twitch.tv/*",
+    "https://vod-metro.twitch.tv/*",
+    "https://vod-pop-secure.twitch.tv/*",
+    "https://api.vodvod.top/*",
+    "https://streamscharts.com/*",
+    "https://sullygnome.com/*",
+    "https://twitchtracker.com/*",
+    "https://kick.com/*",
+    "https://web.kick.com/*",
+    "https://www.kick.com/*",
+    "https://stream.kick.com/*",
+    "https://search.kick.com/*",
+    "https://www.gstatic.com/*",
+    "https://production.assets.clips.twitchcdn.net/*",
+    "https://auth.voddownloader.com/*",
+    "https://gaabmdjigfcnkgeommfpnoinpdmpfhaj.chromiumapp.org/*",
+    "https://lgr3wbktwctvs7twjdqqj3kw6i0bpubm.lambda-url.us-east-2.on.aws/*",
+    "https://recent-messages.robotty.de/*"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "twitch-vod-downloader@local.extension",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}
